@@ -1,0 +1,15 @@
+[Unit]
+Description=TUG777 Platform Apps Server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/tug777-standalone/app
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/tug777-standalone/app/.env
+
+[Install]
+WantedBy=multi-user.target
